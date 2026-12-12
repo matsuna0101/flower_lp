@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { getCurrentSeason, type SeasonKey } from "./utils/season";
 import { SEASON_CONFIG } from "./data/seasonConfig";
+import { FadeIn } from "./components/FadeIn";
 
 const SEASON_TABS: { key: SeasonKey; label: string }[] = [
   { key: "spring", label: "春" },
@@ -119,7 +120,7 @@ export function App() {
         id="concept"
         className="border-y border-stone-200/70 bg-white py-20 px-6 md:py-24"
       >
-        <div className="mx-auto max-w-2xl text-center">
+        <FadeIn className="mx-auto max-w-2xl text-center">
           <span className="text-[11px] tracking-[0.25em] text-[var(--accent)]">
             SEASONAL NOTE
           </span>
@@ -129,12 +130,12 @@ export function App() {
           <p className="mt-6 text-sm leading-8 text-[#52524E]">
             {data.messageBody}
           </p>
-        </div>
+        </FadeIn>
       </section>
 
       {/* 3. 今季の取扱植物（Lineup） */}
       <section id="lineup" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="mb-12 flex items-baseline justify-between border-b border-stone-200 pb-4">
+        <FadeIn className="mb-12 flex items-baseline justify-between border-b border-stone-200 pb-4">
           <div>
             <span className="block text-[11px] tracking-[0.22em] text-[var(--accent)]">
               LINEUP
@@ -144,34 +145,35 @@ export function App() {
             </h2>
           </div>
           <p className="text-xs text-[#73736E]">{data.period} のおすすめ</p>
-        </div>
+        </FadeIn>
 
         <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
-          {data.lineup.map((item) => (
-            <article key={item.name} className="group">
-              <div className="aspect-[4/3] overflow-hidden rounded-sm bg-stone-100">
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="mt-4 flex items-baseline justify-between gap-2">
-                <h3 className="text-base font-medium tracking-wide text-[#2C2C2A]">
-                  {item.name}
-                </h3>
-                <span className="text-[11px] tracking-wider text-[var(--accent)]">
-                  {item.en}
-                </span>
-              </div>
-              <p className="mt-2 text-xs leading-6 text-[#666661]">
-                {item.note}
-              </p>
-            </article>
+          {data.lineup.map((item, index) => (
+            <FadeIn key={item.name} delayMs={index * 100}>
+              <article className="group">
+                <div className="aspect-[4/3] overflow-hidden rounded-sm bg-stone-100">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="mt-4 flex items-baseline justify-between gap-2">
+                  <h3 className="text-base font-medium tracking-wide text-[#2C2C2A]">
+                    {item.name}
+                  </h3>
+                  <span className="text-[11px] tracking-wider text-[var(--accent)]">
+                    {item.en}
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-6 text-[#666661]">
+                  {item.note}
+                </p>
+              </article>
+            </FadeIn>
           ))}
         </div>
       </section>
-
       {/* 4. 季節の育て方・Q&A */}
       <section
         id="care"
